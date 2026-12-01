@@ -71,6 +71,40 @@
             min-height: clamp(260px, 38vw, 430px);
         }
 
+        .hero-foundation-banner::after {
+            content: "";
+            position: absolute;
+            inset: -8% -18%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.62;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0,
+                rgba(255, 255, 255, 0.025) 7%,
+                rgba(3, 30, 40, 0.14) 13%,
+                transparent 20%
+            );
+            transform-origin: left center;
+            animation: bannerBreeze 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes bannerBreeze {
+            from {
+                background-position: 0 0;
+                transform: skewY(-0.7deg) scaleX(1);
+            }
+            to {
+                background-position: 220px 0;
+                transform: skewY(0.7deg) scaleX(0.995);
+            }
+        }
+
+        .hero-foundation-banner > div {
+            position: relative;
+            z-index: 1;
+        }
+
         .team-photo-trigger {
             display: block;
             width: 100%;
@@ -115,8 +149,10 @@
 
         @media (prefers-reduced-motion: reduce) {
             .team-bio,
-            .team-photo-trigger img {
+            .team-photo-trigger img,
+            .hero-foundation-banner::after {
                 transition: none;
+                animation: none;
             }
         }
 
