@@ -315,27 +315,11 @@
                     </a>
                 </nav>
 
-                <!-- Mobile Menu Button -->
-                <div class="flex items-center">
-                    <button 
-                        id="mobile-menu-btn" 
-                        type="button" 
-                        aria-label="Toggle Menu"
-                        class="p-3 rounded-lg text-slate-800 hover:bg-slate-100 focus:outline-none"
-                        aria-expanded="false"
-                        aria-controls="mobile-menu">
-                        <span class="flex flex-col gap-1.5" aria-hidden="true">
-                            <span class="block w-7 h-0.5 bg-current"></span>
-                            <span class="block w-7 h-0.5 bg-current"></span>
-                            <span class="block w-7 h-0.5 bg-current"></span>
-                        </span>
-                    </button>
-                </div>
             </div>
         </div>
 
-        <!-- Full-Screen Navigation Drawer -->
-        <div id="mobile-menu" class="hidden full-screen-menu">
+        <!-- Full-Screen Navigation -->
+        <div id="mobile-menu" class="full-screen-menu">
             <div class="menu-brand-banner relative overflow-hidden flex items-center px-6 sm:px-10">
                 <div class="w-full max-w-5xl mx-auto grid grid-cols-[1fr_160px] sm:grid-cols-[1fr_220px] items-center">
                     <div>
@@ -1082,23 +1066,11 @@
         // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-        mobileMenuBtn.addEventListener('click', () => {
-            const isOpen = !mobileMenu.classList.contains('hidden');
-            if (isOpen) {
-                closeMobileMenu();
-            } else {
-                mobileMenu.classList.remove('hidden');
-                mobileMenuBtn.setAttribute('aria-expanded', 'true');
-                document.body.style.overflow = 'hidden';
-            }
-        });
+        document.body.style.overflow = 'hidden';
 
         function closeMobileMenu() {
             mobileMenu.classList.add('hidden');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
         }
 
