@@ -1083,6 +1083,7 @@
 
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
+        document.body.appendChild(mobileMenu);
         mobileMenuBtn.addEventListener('click', () => {
             mobileMenu.classList.remove('hidden');
             mobileMenuBtn.setAttribute('aria-expanded', 'true');
