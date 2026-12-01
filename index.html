@@ -132,13 +132,6 @@
             padding: 0;
         }
 
-        .full-screen-menu .menu-brand-banner {
-            min-height: 290px;
-            background:
-                linear-gradient(135deg, rgba(18, 79, 74, 0.98), rgba(15, 52, 72, 0.99)),
-                #123f46;
-        }
-
         .full-screen-menu .menu-link {
             display: flex;
             width: 100%;
@@ -335,18 +328,9 @@
 
         <!-- Full-Screen Navigation -->
         <div id="mobile-menu" class="hidden full-screen-menu">
-            <div class="menu-brand-banner relative overflow-hidden flex items-center px-6 sm:px-10">
-                <div class="w-full max-w-5xl mx-auto grid grid-cols-[1fr_160px] sm:grid-cols-[1fr_220px] items-center">
-                    <div>
-                        <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-orange-400 mb-3">Turning Plastic Waste into Hope</p>
-                        <p class="font-display font-extrabold text-[clamp(3.5rem,12vw,7rem)] leading-[0.72] tracking-[-0.06em] text-orange-500">ENSIGN</p>
-                        <p class="mt-4 font-display font-extrabold text-[clamp(1.4rem,5vw,3rem)] leading-none tracking-[0.18em] text-sky-300">FOUNDATION</p>
-                    </div>
-                    <button type="button" onclick="closeMobileMenu()" aria-label="Close menu" class="absolute right-5 top-5 sm:right-8 sm:top-7 w-12 h-12 rounded-full flex items-center justify-center text-white text-4xl leading-none hover:bg-white/10">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-            </div>
+            <button type="button" onclick="closeMobileMenu()" aria-label="Close menu" class="absolute right-5 top-5 sm:right-8 sm:top-7 w-12 h-12 rounded-full flex items-center justify-center text-white text-4xl leading-none hover:bg-white/10">
+                <span aria-hidden="true">&times;</span>
+            </button>
 
             <nav class="max-w-5xl mx-auto px-6 sm:px-10 py-8" aria-label="Full-screen navigation">
                 <a href="#home" onclick="closeMobileMenu()" class="menu-link"><span>Home</span></a>
