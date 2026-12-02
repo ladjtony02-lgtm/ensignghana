@@ -852,7 +852,11 @@
                                 <i data-lucide="mail" class="w-4 h-4"></i>
                                 <span>Email Us</span>
                             </div>
-                            <p class="text-sm text-slate-300">info@ensignghanafoundation.org</p>
+                            <p class="text-sm text-slate-300">
+                                <a href="mailto:alex.arthur7979@gmail.com" class="hover:text-white underline underline-offset-2">alex.arthur7979@gmail.com</a>
+                                <span class="block text-xs text-slate-400">Temporary contact email</span>
+                                <a href="mailto:info@ensignghanafoundation.org" class="block mt-1 hover:text-white underline underline-offset-2">info@ensignghanafoundation.org</a>
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -866,11 +870,11 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Full Name</label>
-                                <input type="text" required placeholder="e.g. Kwame Mensah" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm">
+                                <input type="text" name="name" required placeholder="e.g. Kwame Mensah" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Inquiry Type</label>
-                                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm bg-white">
+                                <select name="inquiryType" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm bg-white">
                                     <option>School / Hospital Bin Partnership</option>
                                     <option>Join the Plastic Sorting Team</option>
                                     <option>Bulk Recycling Buyer</option>
@@ -880,18 +884,18 @@
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Email or Phone Number</label>
-                            <input type="text" required placeholder="e.g. 024 000 0000 or name@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm">
+                            <input type="text" name="contact" required placeholder="e.g. 024 000 0000 or name@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Message</label>
-                            <textarea rows="3" required placeholder="Tell us about your school, hospital, or how you would like to support..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm"></textarea>
+                            <textarea name="message" rows="3" required placeholder="Tell us about your school, hospital, or how you would like to support..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-ensign-700 focus:ring-2 focus:ring-ensign-700/20 outline-none text-sm"></textarea>
                         </div>
                         <button type="submit" class="w-full py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm shadow-lg transition-all">
                             Submit Inquiry
                         </button>
                     </form>
-                    <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-ensign-50 border border-ensign-200 text-ensign-900 text-sm font-medium">
-                        Thank you for reaching out to Ensign Ghana Foundation! Our team will contact you shortly.
+                    <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-medium">
+                        Your email app should open with your inquiry. Review the message and press Send to deliver it.
                     </div>
                 </div>
             </div>
@@ -1196,12 +1200,21 @@
             actionModal.classList.add('hidden');
         }
 
-        // Contact form submission feedback (no alert())
+        // Open a prefilled email; this static page cannot send messages by itself.
         const contactForm = document.getElementById('contact-form');
         const formFeedback = document.getElementById('form-feedback');
         contactForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            contactForm.reset();
+            const formData = new FormData(contactForm);
+            const subject = `Ensign Ghana Foundation inquiry: ${formData.get('inquiryType')}`;
+            const body = [
+                `Name: ${formData.get('name')}`,
+                `Email or phone: ${formData.get('contact')}`,
+                '',
+                'Message:',
+                formData.get('message')
+            ].join('\n');
+            window.location.href = `mailto:alex.arthur7979@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             formFeedback.classList.remove('hidden');
         });
     </script>
