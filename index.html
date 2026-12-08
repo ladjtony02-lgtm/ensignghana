@@ -8,6 +8,9 @@
             const requestedPage = new URLSearchParams(window.location.search).get('page');
             const pages = ['home', 'mission', 'team', 'recovery', 'impact', 'contact'];
             document.documentElement.dataset.view = pages.includes(requestedPage) ? requestedPage : 'home';
+            if (localStorage.getItem('ensignghana-theme') === 'dark') {
+                document.documentElement.dataset.theme = 'dark';
+            }
         })();
     </script>
     <!-- Tailwind CSS -->
@@ -199,6 +202,82 @@
             font-size: 19px !important;
         }
 
+        .team-intro-banner {
+            width: calc(100% + 2rem);
+            margin-left: -1rem;
+            border-radius: 0;
+        }
+
+        @media (min-width: 640px) {
+            .team-intro-banner {
+                width: calc(100% + 3rem);
+                margin-left: -1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .team-intro-banner {
+                width: calc(100% + 4rem);
+                margin-left: -2rem;
+            }
+        }
+
+        html[data-theme="dark"] body {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        html[data-theme="dark"] body .bg-white,
+        html[data-theme="dark"] body .bg-slate-50,
+        html[data-theme="dark"] body .bg-slate-100,
+        html[data-theme="dark"] body .bg-amber-50\/70,
+        html[data-theme="dark"] body [class~="bg-amber-50"],
+        html[data-theme="dark"] body [class~="bg-sky-50"],
+        html[data-theme="dark"] body [class~="bg-ensign-50"],
+        html[data-theme="dark"] body [class~="bg-ensign-100"],
+        html[data-theme="dark"] body [class~="bg-ensign-50/60"] {
+            background-color: #172033 !important;
+        }
+
+        html[data-theme="dark"] body #home {
+            background: #0f172a !important;
+        }
+
+        html[data-theme="dark"] body .text-slate-900,
+        html[data-theme="dark"] body .text-slate-800,
+        html[data-theme="dark"] body .text-slate-700,
+        html[data-theme="dark"] body .text-slate-600 {
+            color: #e2e8f0 !important;
+        }
+
+        html[data-theme="dark"] body .text-slate-500,
+        html[data-theme="dark"] body .text-slate-400 {
+            color: #a7b3c5 !important;
+        }
+
+        html[data-theme="dark"] body .text-ensign-800,
+        html[data-theme="dark"] body .text-ensign-700 {
+            color: #86efac !important;
+        }
+
+        html[data-theme="dark"] body .border-slate-100,
+        html[data-theme="dark"] body .border-slate-200 {
+            border-color: #334155 !important;
+        }
+
+        html[data-theme="dark"] body input,
+        html[data-theme="dark"] body select,
+        html[data-theme="dark"] body textarea {
+            background-color: #0f172a;
+            border-color: #475569;
+            color: #e2e8f0;
+        }
+
+        html[data-theme="dark"] body input::placeholder,
+        html[data-theme="dark"] body textarea::placeholder {
+            color: #94a3b8;
+        }
+
         html[data-view="home"] #partnerships,
         html[data-view="home"] #impact,
         html[data-view="mission"] #home,
@@ -377,6 +456,9 @@
                 </nav>
 
                 <div class="relative z-[90] flex items-center">
+                    <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" class="mr-2 p-3 rounded-lg text-slate-800 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-ensign-700">
+                        <span id="theme-toggle-icon" aria-hidden="true">☾</span>
+                    </button>
                     <button
                         id="mobile-menu-btn"
                         type="button"
@@ -531,7 +613,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8">
                 <article class="min-w-0">
                     <figure class="mb-5">
-                        <img src="assets/plastic-waste-accra.jpg" alt="Plastic waste filling a drainage channel in Accra" class="w-full aspect-[10/6] object-cover" loading="lazy">
+                        <img src="assets/plastic-waste-accra.jpg" alt="Accumulated plastic waste in an Accra drainage channel; illustrative image" class="w-full aspect-[10/6] object-cover" loading="lazy">
                     </figure>
                     <h3 class="text-center font-display font-extrabold text-3xl sm:text-4xl text-slate-900">1.1M tonnes</h3>
                     <p class="text-center text-sm font-semibold text-slate-700 mt-1">of plastic waste generated in Ghana each year</p>
@@ -547,7 +629,7 @@
 
                 <article class="min-w-0">
                     <figure class="mb-5">
-                        <img src="assets/flooding-accra-2022.jpg" alt="Floodwater covering part of Accra during the 2022 rainy season" class="w-full aspect-[10/6] object-cover" loading="lazy">
+                        <img src="assets/flooding-accra-2022.jpg" alt="Accra street flooded during the rainy season; illustrative image, not the May 2025 event" class="w-full aspect-[10/6] object-cover" loading="lazy">
                     </figure>
                     <h3 class="text-center font-display font-extrabold text-3xl sm:text-4xl text-slate-900">4 deaths</h3>
                     <p class="text-center text-sm font-semibold text-slate-700 mt-1">and more than 3,000 people displaced in May 2025</p>
@@ -563,7 +645,28 @@
 
                 <article class="min-w-0 md:col-span-2 lg:col-span-1">
                     <figure class="mb-5">
-                        <img src="assets/accra-flooding-project-context.jpg" alt="Flooding in Accra during the rainy season" class="w-full aspect-[10/6] object-cover" loading="lazy">
+                        <svg viewBox="0 0 960 576" class="w-full aspect-[10/6] bg-emerald-50" role="img" aria-labelledby="cedi-illustration-title">
+                            <title id="cedi-illustration-title">Illustration of Ghana cedi notes representing flood-control funding</title>
+                            <defs>
+                                <linearGradient id="cedi-note" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0" stop-color="#f0fdf4"/>
+                                    <stop offset="1" stop-color="#86efac"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="960" height="576" fill="#ecfdf5"/>
+                            <g transform="translate(165 110) rotate(-8 315 175)">
+                                <rect x="36" y="46" width="590" height="320" rx="26" fill="#14532d" opacity=".18"/>
+                                <rect x="18" y="28" width="590" height="320" rx="26" fill="#15803d"/>
+                                <rect x="0" y="0" width="590" height="320" rx="26" fill="url(#cedi-note)" stroke="#166534" stroke-width="12"/>
+                                <rect x="28" y="28" width="534" height="264" rx="18" fill="none" stroke="#15803d" stroke-width="5" stroke-dasharray="14 12"/>
+                                <circle cx="150" cy="145" r="82" fill="#166534"/>
+                                <circle cx="150" cy="145" r="66" fill="#bbf7d0" stroke="#f0fdf4" stroke-width="7"/>
+                                <text x="150" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="68" font-weight="700" fill="#14532d">₵</text>
+                                <text x="265" y="116" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="4" fill="#14532d">GHANA CEDIS</text>
+                                <text x="265" y="205" font-family="Arial,sans-serif" font-size="66" font-weight="700" fill="#14532d">GH₵197M</text>
+                                <text x="265" y="252" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#166534">DRAIN DESILTING COMMITMENT</text>
+                            </g>
+                        </svg>
                     </figure>
                     <h3 class="text-center font-display font-extrabold text-3xl sm:text-4xl text-slate-900">GH₵197M</h3>
                     <p class="text-center text-sm font-semibold text-slate-700 mt-1">reported government commitment to desilt 22 drains</p>
@@ -1015,7 +1118,7 @@
     <!-- ==================== OUR TEAM ==================== -->
     <section id="team" class="py-20 bg-ensign-50/60 border-t border-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="foundation-banner relative overflow-hidden rounded-3xl mb-12 min-h-[310px] flex items-center px-6 sm:px-10 lg:px-14">
+            <div class="foundation-banner team-intro-banner relative overflow-hidden rounded-3xl mb-12 min-h-[310px] flex items-center px-6 sm:px-10 lg:px-14">
                 <div class="w-full grid grid-cols-1 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_340px] items-center gap-6">
                     <div>
                         <p class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.28em] text-amber-300 mb-3">The People Behind Our Mission</p>
@@ -1167,8 +1270,7 @@
                 <p class="max-w-3xl mt-2 text-[10px] text-slate-500">
                     Statistics photos by Fquasie / Wikimedia Commons:
                     <a href="https://commons.wikimedia.org/wiki/File:Plastic_waste_Accra.jpg" target="_blank" rel="noopener noreferrer" class="underline">plastic waste</a>,
-                    <a href="https://commons.wikimedia.org/wiki/File:Flooding_Accra_6.jpg" target="_blank" rel="noopener noreferrer" class="underline">Accra flood 1</a>,
-                    <a href="https://commons.wikimedia.org/wiki/File:Flooding_Accra_8.jpg" target="_blank" rel="noopener noreferrer" class="underline">Accra flood 2</a>
+                    <a href="https://commons.wikimedia.org/wiki/File:Flooding_Accra_6.jpg" target="_blank" rel="noopener noreferrer" class="underline">Accra flooding</a>
                     (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 4.0</a>).
                 </p>
             </div>
@@ -1206,6 +1308,25 @@
 
         // Set current year in footer
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleIcon = document.getElementById('theme-toggle-icon');
+        const isDarkTheme = document.documentElement.dataset.theme === 'dark';
+        themeToggle.setAttribute('aria-pressed', String(isDarkTheme));
+        themeToggle.setAttribute('aria-label', isDarkTheme ? 'Switch to light mode' : 'Switch to dark mode');
+        themeToggleIcon.textContent = isDarkTheme ? '☀' : '☾';
+        themeToggle.addEventListener('click', () => {
+            const enableDarkTheme = document.documentElement.dataset.theme !== 'dark';
+            if (enableDarkTheme) {
+                document.documentElement.dataset.theme = 'dark';
+            } else {
+                delete document.documentElement.dataset.theme;
+            }
+            localStorage.setItem('ensignghana-theme', enableDarkTheme ? 'dark' : 'light');
+            themeToggle.setAttribute('aria-pressed', String(enableDarkTheme));
+            themeToggle.setAttribute('aria-label', enableDarkTheme ? 'Switch to light mode' : 'Switch to dark mode');
+            themeToggleIcon.textContent = enableDarkTheme ? '☀' : '☾';
+        });
 
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
