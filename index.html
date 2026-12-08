@@ -227,12 +227,20 @@
             color: #e2e8f0;
         }
 
+        html[data-theme="dark"] body header {
+            background-color: #0f172a !important;
+        }
+
         html[data-theme="dark"] body .bg-white,
         html[data-theme="dark"] body .bg-slate-50,
         html[data-theme="dark"] body .bg-slate-100,
         html[data-theme="dark"] body .bg-amber-50\/70,
+        html[data-theme="dark"] body [class~="bg-amber-100"],
         html[data-theme="dark"] body [class~="bg-amber-50"],
         html[data-theme="dark"] body [class~="bg-sky-50"],
+        html[data-theme="dark"] body [class~="bg-sky-100"],
+        html[data-theme="dark"] body [class~="bg-emerald-50"],
+        html[data-theme="dark"] body [class~="bg-emerald-100"],
         html[data-theme="dark"] body [class~="bg-ensign-50"],
         html[data-theme="dark"] body [class~="bg-ensign-100"],
         html[data-theme="dark"] body [class~="bg-ensign-50/60"] {
@@ -243,21 +251,21 @@
             background: #0f172a !important;
         }
 
-        html[data-theme="dark"] body .text-slate-900,
-        html[data-theme="dark"] body .text-slate-800,
-        html[data-theme="dark"] body .text-slate-700,
-        html[data-theme="dark"] body .text-slate-600 {
+        html[data-theme="dark"] body [class*="text-slate-"],
+        html[data-theme="dark"] body [class*="text-ensign-"],
+        html[data-theme="dark"] body [class*="text-amber-"],
+        html[data-theme="dark"] body [class*="text-sky-"],
+        html[data-theme="dark"] body [class*="text-emerald-"],
+        html[data-theme="dark"] body [class*="text-green-"],
+        html[data-theme="dark"] body [class*="text-orange-"],
+        html[data-theme="dark"] body [class*="text-red-"],
+        html[data-theme="dark"] body [class*="text-blue-"],
+        html[data-theme="dark"] body [class*="text-gray-"] {
             color: #e2e8f0 !important;
         }
 
-        html[data-theme="dark"] body .text-slate-500,
-        html[data-theme="dark"] body .text-slate-400 {
-            color: #a7b3c5 !important;
-        }
-
-        html[data-theme="dark"] body .text-ensign-800,
-        html[data-theme="dark"] body .text-ensign-700 {
-            color: #86efac !important;
+        html[data-theme="dark"] body #mobile-menu-btn {
+            color: #f8fafc !important;
         }
 
         html[data-theme="dark"] body .border-slate-100,
@@ -613,7 +621,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8">
                 <article class="min-w-0">
                     <figure class="mb-5">
-                        <img src="assets/plastic-waste-accra.jpg" alt="Accumulated plastic waste in an Accra drainage channel; illustrative image" class="w-full aspect-[10/6] object-cover" loading="lazy">
+                        <img src="assets/plastic-waste-tamale-clean.jpg" alt="Scattered plastic and mixed waste at a site in Tamale, Ghana; illustrative and not a measure of annual plastic generation" class="w-full aspect-[10/6] object-cover" loading="lazy">
                     </figure>
                     <h3 class="text-center font-display font-extrabold text-3xl sm:text-4xl text-slate-900">1.1M tonnes</h3>
                     <p class="text-center text-sm font-semibold text-slate-700 mt-1">of plastic waste generated in Ghana each year</p>
@@ -629,7 +637,7 @@
 
                 <article class="min-w-0">
                     <figure class="mb-5">
-                        <img src="assets/flooding-accra-2022.jpg" alt="Accra street flooded during the rainy season; illustrative image, not the May 2025 event" class="w-full aspect-[10/6] object-cover" loading="lazy">
+                        <img src="assets/accra-flood-impact.jpg" alt="Flooding at a taxi rank in Accra, disrupting commuters; illustrative and not the May 2025 event" class="w-full aspect-[10/6] object-cover" loading="lazy">
                     </figure>
                     <h3 class="text-center font-display font-extrabold text-3xl sm:text-4xl text-slate-900">4 deaths</h3>
                     <p class="text-center text-sm font-semibold text-slate-700 mt-1">and more than 3,000 people displaced in May 2025</p>
@@ -645,28 +653,10 @@
 
                 <article class="min-w-0 md:col-span-2 lg:col-span-1">
                     <figure class="mb-5">
-                        <svg viewBox="0 0 960 576" class="w-full aspect-[10/6] bg-emerald-50" role="img" aria-labelledby="cedi-illustration-title">
-                            <title id="cedi-illustration-title">Illustration of Ghana cedi notes representing flood-control funding</title>
-                            <defs>
-                                <linearGradient id="cedi-note" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0" stop-color="#f0fdf4"/>
-                                    <stop offset="1" stop-color="#86efac"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="960" height="576" fill="#ecfdf5"/>
-                            <g transform="translate(165 110) rotate(-8 315 175)">
-                                <rect x="36" y="46" width="590" height="320" rx="26" fill="#14532d" opacity=".18"/>
-                                <rect x="18" y="28" width="590" height="320" rx="26" fill="#15803d"/>
-                                <rect x="0" y="0" width="590" height="320" rx="26" fill="url(#cedi-note)" stroke="#166534" stroke-width="12"/>
-                                <rect x="28" y="28" width="534" height="264" rx="18" fill="none" stroke="#15803d" stroke-width="5" stroke-dasharray="14 12"/>
-                                <circle cx="150" cy="145" r="82" fill="#166534"/>
-                                <circle cx="150" cy="145" r="66" fill="#bbf7d0" stroke="#f0fdf4" stroke-width="7"/>
-                                <text x="150" y="169" text-anchor="middle" font-family="Arial,sans-serif" font-size="68" font-weight="700" fill="#14532d">₵</text>
-                                <text x="265" y="116" font-family="Arial,sans-serif" font-size="26" font-weight="700" letter-spacing="4" fill="#14532d">GHANA CEDIS</text>
-                                <text x="265" y="205" font-family="Arial,sans-serif" font-size="66" font-weight="700" fill="#14532d">GH₵197M</text>
-                                <text x="265" y="252" font-family="Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#166534">DRAIN DESILTING COMMITMENT</text>
-                            </g>
-                        </svg>
+                        <div class="flex w-full aspect-[10/6] items-center justify-center overflow-hidden rounded-xl bg-slate-100">
+                            <img src="assets/ghana-cedi-variety.jpg" alt="A variety of Ghana cedi banknotes, including 1, 5, 10, 20, and 50 cedi denominations" class="h-full max-w-full object-contain" loading="lazy">
+                        </div>
+                        <figcaption class="mt-2 text-center text-xs text-slate-500">Illustrative cedi denominations, not the reported funding.</figcaption>
                     </figure>
                     <h3 class="text-center font-display font-extrabold text-3xl sm:text-4xl text-slate-900">GH₵197M</h3>
                     <p class="text-center text-sm font-semibold text-slate-700 mt-1">reported government commitment to desilt 22 drains</p>
@@ -1268,10 +1258,10 @@
                 <p>&copy; <span id="year"></span> Ensign Ghana Foundation. All rights reserved.</p>
                 <p>Built for a Cleaner, Greener Ghana.</p>
                 <p class="max-w-3xl mt-2 text-[10px] text-slate-500">
-                    Statistics photos by Fquasie / Wikimedia Commons:
-                    <a href="https://commons.wikimedia.org/wiki/File:Plastic_waste_Accra.jpg" target="_blank" rel="noopener noreferrer" class="underline">plastic waste</a>,
-                    <a href="https://commons.wikimedia.org/wiki/File:Flooding_Accra_6.jpg" target="_blank" rel="noopener noreferrer" class="underline">Accra flooding</a>
-                    (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" class="underline">CC BY-SA 4.0</a>).
+                    Statistics images:
+                    <a href="https://commons.wikimedia.org/wiki/File:This_image_shows_an_improper_way_of_dumping_waste.jpg" target="_blank" rel="noopener noreferrer" class="underline">cropped plastic waste in Tamale by Mufti111</a> and
+                    <a href="https://commons.wikimedia.org/wiki/File:Flooding_in_Accra,_Ghana.jpg" target="_blank" rel="noopener noreferrer" class="underline">Accra flood by Nanakwafoa</a> (CC BY-SA 4.0);
+                    <a href="https://en.wikipedia.org/wiki/File:Ghana_Cedi_banknotes.jpg" target="_blank" rel="noopener noreferrer" class="underline">Ghana cedi denominations, Yaw Owusu</a> (public domain under Ghana law).
                 </p>
             </div>
         </div>
