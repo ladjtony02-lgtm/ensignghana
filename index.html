@@ -3,6 +3,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ensign Ghana Foundation | Turning Plastic Waste into Hope</title>
+    <script>
+        (() => {
+            const requestedPage = new URLSearchParams(window.location.search).get('page');
+            const pages = ['home', 'mission', 'team', 'recovery', 'impact', 'contact'];
+            document.documentElement.dataset.view = pages.includes(requestedPage) ? requestedPage : 'home';
+        })();
+    </script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Plus Jakarta Sans -->
@@ -191,6 +198,42 @@
             font-family: "Times New Roman", Times, serif !important;
             font-size: 19px !important;
         }
+
+        html[data-view="home"] #partnerships,
+        html[data-view="home"] #impact,
+        html[data-view="home"] #contact,
+        html[data-view="mission"] #home,
+        html[data-view="mission"] #ghana-flood-statistics,
+        html[data-view="mission"] #partnerships,
+        html[data-view="mission"] #impact,
+        html[data-view="mission"] #contact,
+        html[data-view="mission"] #team,
+        html[data-view="team"] #home,
+        html[data-view="team"] #ghana-flood-statistics,
+        html[data-view="team"] #mission-overview,
+        html[data-view="team"] #partnerships,
+        html[data-view="team"] #impact,
+        html[data-view="team"] #contact,
+        html[data-view="recovery"] #home,
+        html[data-view="recovery"] #ghana-flood-statistics,
+        html[data-view="recovery"] #mission-overview,
+        html[data-view="recovery"] #impact,
+        html[data-view="recovery"] #contact,
+        html[data-view="recovery"] #team,
+        html[data-view="impact"] #home,
+        html[data-view="impact"] #ghana-flood-statistics,
+        html[data-view="impact"] #mission-overview,
+        html[data-view="impact"] #partnerships,
+        html[data-view="impact"] #contact,
+        html[data-view="impact"] #team,
+        html[data-view="contact"] #home,
+        html[data-view="contact"] #ghana-flood-statistics,
+        html[data-view="contact"] #mission-overview,
+        html[data-view="contact"] #partnerships,
+        html[data-view="contact"] #impact,
+        html[data-view="contact"] #team {
+            display: none !important;
+        }
     </style>
 </head>
 <body class="bg-white text-slate-800 font-sans antialiased selection:bg-ensign-700 selection:text-white">
@@ -201,7 +244,7 @@
             <div class="flex justify-between items-center h-20">
                 
                 <!-- Brand Logo (Adinkra-inspired symbol + Leaf + Typography) -->
-                <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                <a href="?page=home#home" class="flex items-center gap-3 group focus:outline-none">
                     <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-ensign-50 border border-ensign-200 group-hover:bg-ensign-100 transition-colors">
                         <!-- Custom Adinkra & Eco Leaf SVG -->
                         <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -228,7 +271,7 @@
 
                 <!-- Desktop Navigation -->
                 <nav class="hidden items-center space-x-7" aria-label="Main Navigation">
-                    <a href="#home" class="text-sm font-semibold text-ensign-700 border-b-2 border-ensign-700 py-1">
+                    <a href="?page=home#home" class="text-sm font-semibold text-ensign-700 border-b-2 border-ensign-700 py-1">
                         Home
                     </a>
 
@@ -248,7 +291,7 @@
                         <div 
                             id="mission-dropdown-menu"
                             class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 mt-1 w-64 rounded-2xl bg-white shadow-xl border border-slate-100 py-2.5 z-50">
-                            <a href="#mission-overview" onclick="navigateToSection('mission-overview')" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=mission#mission-overview" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <div class="p-2 rounded-lg bg-ensign-100 text-ensign-800 mt-0.5">
                                     <i data-lucide="target" class="w-4 h-4"></i>
                                 </div>
@@ -257,7 +300,7 @@
                                     <p class="text-xs text-slate-500">Two-part plastic mitigation &amp; recycling</p>
                                 </div>
                             </a>
-                            <a href="#team" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=team#team" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <div class="p-2 rounded-lg bg-sky-100 text-sky-800 mt-0.5">
                                     <i data-lucide="users" class="w-4 h-4"></i>
                                 </div>
@@ -267,7 +310,7 @@
                                 </div>
                             </a>
                             <div class="my-1 border-t border-slate-100"></div>
-                            <a href="#vision-card" onclick="navigateToSection('vision-card')" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=mission#vision-card" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <div class="p-2 rounded-lg bg-amber-100 text-amber-800 mt-0.5">
                                     <i data-lucide="eye" class="w-4 h-4"></i>
                                 </div>
@@ -276,7 +319,7 @@
                                     <p class="text-xs text-slate-500">A cleaner, litter-free Ghana</p>
                                 </div>
                             </a>
-                            <a href="#core-values-card" onclick="navigateToSection('core-values-card')" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=mission#core-values-card" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <div class="p-2 rounded-lg bg-emerald-100 text-emerald-800 mt-0.5">
                                     <i data-lucide="shield-check" class="w-4 h-4"></i>
                                 </div>
@@ -294,18 +337,18 @@
                             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200 group-hover:rotate-180"></i>
                         </button>
                         <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 mt-1 w-64 rounded-2xl bg-white shadow-xl border border-slate-100 py-2.5 z-50">
-                            <button type="button" onclick="openActionModal('partner')" class="w-full text-left flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=contact#contact" class="w-full text-left flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <span class="p-2 rounded-lg bg-ensign-100 text-ensign-800"><i data-lucide="building-2" class="w-4 h-4"></i></span>
                                 <span><span class="block text-sm font-bold text-slate-900">Partner an Institution</span><span class="block text-xs text-slate-500">Place bins in schools or hospitals</span></span>
-                            </button>
-                            <button type="button" onclick="openActionModal('volunteer')" class="w-full text-left flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            </a>
+                            <a href="?page=contact#contact" class="w-full text-left flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <span class="p-2 rounded-lg bg-amber-100 text-amber-800"><i data-lucide="hand-heart" class="w-4 h-4"></i></span>
                                 <span><span class="block text-sm font-bold text-slate-900">Volunteer</span><span class="block text-xs text-slate-500">Join our sorting and awareness team</span></span>
-                            </button>
-                            <button type="button" onclick="openActionModal('donate')" class="w-full text-left flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            </a>
+                            <a href="?page=contact#contact" class="w-full text-left flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <span class="p-2 rounded-lg bg-sky-100 text-sky-800"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span>
                                 <span><span class="block text-sm font-bold text-slate-900">Donate</span><span class="block text-xs text-slate-500">Sponsor bins and community projects</span></span>
-                            </button>
+                            </a>
                         </div>
                     </div>
                     <div class="relative group">
@@ -314,18 +357,18 @@
                             <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 transition-transform duration-200 group-hover:rotate-180"></i>
                         </button>
                         <div class="invisible opacity-0 translate-y-2 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-0 mt-1 w-64 rounded-2xl bg-white shadow-xl border border-slate-100 py-2.5 z-50">
-                            <a href="#partnerships" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=recovery#partnerships" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <span class="p-2 rounded-lg bg-ensign-100 text-ensign-800"><i data-lucide="recycle" class="w-4 h-4"></i></span>
                                 <span><span class="block text-sm font-bold text-slate-900">Plastic Recovery</span><span class="block text-xs text-slate-500">Collection, sorting and recycling</span></span>
                             </a>
-                            <a href="#impact" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
+                            <a href="?page=impact#impact" class="flex items-start gap-3 px-4 py-3 hover:bg-ensign-50 transition-colors">
                                 <span class="p-2 rounded-lg bg-amber-100 text-amber-800"><i data-lucide="line-chart" class="w-4 h-4"></i></span>
                                 <span><span class="block text-sm font-bold text-slate-900">Community Impact</span><span class="block text-xs text-slate-500">Education and social give-back</span></span>
                             </a>
                         </div>
                     </div>
-                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">Stories</a>
-                    <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">
+                    <a href="?page=impact#impact" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">Our Impact</a>
+                    <a href="?page=contact#contact" class="text-sm font-semibold text-slate-700 hover:text-ensign-700 transition-colors">
                         Contact
                     </a>
                     <button type="button" onclick="openActionModal('donate')" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white text-sm font-bold shadow-sm hover:shadow transition-all">
@@ -359,37 +402,37 @@
             </button>
 
             <nav class="max-w-5xl mx-auto px-6 sm:px-10 py-8" aria-label="Full-screen navigation">
-                <a href="#home" onclick="closeMobileMenu()" class="menu-link"><span>Home</span></a>
+                <a href="?page=home#home" onclick="closeMobileMenu()" class="menu-link"><span>Home</span></a>
 
                 <button type="button" class="menu-link" data-menu-toggle="about-submenu" aria-expanded="false">
                     <span>About Us</span><span aria-hidden="true">&#9662;</span>
                 </button>
                 <div id="about-submenu" class="menu-submenu hidden">
-                    <a href="#mission-overview" onclick="closeMobileMenu(); navigateToSection('mission-overview')">Our Mission</a>
-                    <a href="#vision-card" onclick="closeMobileMenu(); navigateToSection('vision-card')">Our Vision</a>
-                    <a href="#core-values-card" onclick="closeMobileMenu(); navigateToSection('core-values-card')">Core Values</a>
-                    <a href="#team" onclick="closeMobileMenu()">Our Team</a>
+                    <a href="?page=mission#mission-overview" onclick="closeMobileMenu()">Our Mission</a>
+                    <a href="?page=mission#vision-card" onclick="closeMobileMenu()">Our Vision</a>
+                    <a href="?page=mission#core-values-card" onclick="closeMobileMenu()">Core Values</a>
+                    <a href="?page=team#team" onclick="closeMobileMenu()">Our Team</a>
                 </div>
 
                 <button type="button" class="menu-link" data-menu-toggle="involved-submenu" aria-expanded="false">
                     <span>Get Involved</span><span aria-hidden="true">&#9662;</span>
                 </button>
                 <div id="involved-submenu" class="menu-submenu hidden">
-                    <button type="button" onclick="closeMobileMenu(); openActionModal('partner')">Partner an Institution</button>
-                    <button type="button" onclick="closeMobileMenu(); openActionModal('volunteer')">Volunteer</button>
-                    <button type="button" onclick="closeMobileMenu(); openActionModal('donate')">Donate</button>
+                    <a href="?page=contact#contact" onclick="closeMobileMenu()">Partner an Institution</a>
+                    <a href="?page=contact#contact" onclick="closeMobileMenu()">Volunteer</a>
+                    <a href="?page=contact#contact" onclick="closeMobileMenu()">Donate</a>
                 </div>
 
                 <button type="button" class="menu-link" data-menu-toggle="programs-submenu" aria-expanded="false">
                     <span>Programs</span><span aria-hidden="true">&#9662;</span>
                 </button>
                 <div id="programs-submenu" class="menu-submenu hidden">
-                    <a href="#partnerships" onclick="closeMobileMenu()">Plastic Recovery</a>
-                    <a href="#impact" onclick="closeMobileMenu()">Community Impact</a>
+                    <a href="?page=recovery#partnerships" onclick="closeMobileMenu()">Plastic Recovery</a>
+                    <a href="?page=impact#impact" onclick="closeMobileMenu()">Community Impact</a>
                 </div>
 
-                <a href="#contact" onclick="closeMobileMenu()" class="menu-link"><span>Stories</span></a>
-                <a href="#contact" onclick="closeMobileMenu()" class="menu-link"><span>Contact</span></a>
+                <a href="?page=impact#impact" onclick="closeMobileMenu()" class="menu-link"><span>Our Impact</span></a>
+                <a href="?page=contact#contact" onclick="closeMobileMenu()" class="menu-link"><span>Contact</span></a>
             </nav>
         </div>
     </header>
@@ -435,7 +478,7 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-1">
-                        <a href="#mission-overview" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm sm:text-base shadow-lg shadow-ensign-800/20 transition-all">
+                        <a href="?page=mission#mission-overview" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm sm:text-base shadow-lg shadow-ensign-800/20 transition-all">
                             <span>Explore Our Mission</span>
                             <i data-lucide="arrow-right" class="w-4 h-4"></i>
                         </a>
@@ -447,7 +490,7 @@
                 </div>
             <!-- 3 OVERLAPPING FEATURE CARDS (Matching Mockup Layout) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-10 lg:mt-12 relative z-10">
-                <a href="#mission-overview" class="group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
+                <a href="?page=mission#mission-overview" class="group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-extrabold tracking-wider text-ensign-700 uppercase">01 / Foundation Pillar</span>
                         <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-ensign-700 transition-colors"></i>
@@ -456,7 +499,7 @@
                     <p class="text-sm text-slate-600 mt-1">Collecting, sorting, and supplying bulk plastics to recycling companies.</p>
                 </a>
 
-                <a href="#partnerships" class="group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
+                <a href="?page=impact#impact" class="group bg-white rounded-2xl p-6 shadow-lg shadow-slate-200/70 border border-slate-100 hover:border-ensign-300 hover:-translate-y-1 transition-all">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-extrabold tracking-wider text-amber-700 uppercase">02 / Social Give-Back</span>
                         <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-400 group-hover:text-ensign-700 transition-colors"></i>
@@ -1104,11 +1147,11 @@
                 <div class="md:col-span-4 space-y-2">
                     <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">About Us</h4>
                     <ul class="space-y-2 text-sm text-slate-600">
-                        <li><a href="#mission-overview" class="hover:text-ensign-800 transition-colors">Our Mission</a></li>
-                        <li><a href="#vision-card" onclick="navigateToSection('vision-card')" class="hover:text-ensign-800 transition-colors">Our Vision</a></li>
-                        <li><a href="#core-values-card" onclick="navigateToSection('core-values-card')" class="hover:text-ensign-800 transition-colors">Core Values</a></li>
-                        <li><a href="#team" class="hover:text-ensign-800 transition-colors">Meet Our Team</a></li>
-                        <li><a href="#partnerships" class="hover:text-ensign-800 transition-colors">School &amp; Hospital Partnerships</a></li>
+                        <li><a href="?page=mission#mission-overview" class="hover:text-ensign-800 transition-colors">Our Mission</a></li>
+                        <li><a href="?page=mission#vision-card" class="hover:text-ensign-800 transition-colors">Our Vision</a></li>
+                        <li><a href="?page=mission#core-values-card" class="hover:text-ensign-800 transition-colors">Core Values</a></li>
+                        <li><a href="?page=team#team" class="hover:text-ensign-800 transition-colors">Meet Our Team</a></li>
+                        <li><a href="?page=recovery#partnerships" class="hover:text-ensign-800 transition-colors">School &amp; Hospital Partnerships</a></li>
                     </ul>
                 </div>
 
@@ -1116,16 +1159,16 @@
                 <div class="md:col-span-3 space-y-3">
                     <h4 class="font-display font-bold text-sm text-slate-900 uppercase tracking-wider">Connect With Us</h4>
                     <div class="flex items-center gap-3">
-                        <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                        <a href="?page=contact#contact" aria-label="Facebook" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
                             <i data-lucide="share-2" class="w-4 h-4"></i>
                         </a>
-                        <a href="#contact" aria-label="Twitter" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                        <a href="?page=contact#contact" aria-label="Twitter" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                         </a>
-                        <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                        <a href="?page=contact#contact" aria-label="Instagram" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
                             <i data-lucide="camera" class="w-4 h-4"></i>
                         </a>
-                        <a href="#contact" aria-label="Youtube" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
+                        <a href="?page=contact#contact" aria-label="Youtube" class="w-9 h-9 rounded-full bg-ensign-50 hover:bg-ensign-800 text-ensign-800 hover:text-white flex items-center justify-center transition-colors">
                             <i data-lucide="play" class="w-4 h-4"></i>
                         </a>
                     </div>
@@ -1156,7 +1199,7 @@
                 Your contribution helps us manufacture and donate large plastic separation bins to schools and hospitals, while motivating our sorting team.
             </p>
             <div class="mt-6 space-y-3">
-                <a href="#contact" onclick="closeActionModal()" class="block w-full py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm text-center shadow">
+                <a href="?page=contact#contact" onclick="closeActionModal()" class="block w-full py-3.5 rounded-xl bg-ensign-800 hover:bg-ensign-900 text-white font-bold text-sm text-center shadow">
                     Proceed to Contact &amp; Pledge Form
                 </a>
                 <button onclick="closeActionModal()" class="block w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
